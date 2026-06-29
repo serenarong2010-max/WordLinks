@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word Links | Bostonian Times</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-three"></div>
+
+  <main class="app-shell">
+    <section class="hero-card">
+      <div class="brand-row">
+        <div>
+          <p class="eyebrow">Bostonian Times presents</p>
+          <h1>Word Links</h1>
+        </div>
+      </div>
+      <p class="lede">
+        A crossword-style chaining puzzle on a 15 × 15 board. Connect the two starter words by adding words that cross exactly one word already on the grid.
+      </p>
+      <div class="daily-banner">
+        <span id="dateLabel" class="daily-banner-label">Today’s puzzle</span>
+        <span id="dailyDifficultyBadge" class="daily-banner-badge">Medium</span>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-label">Score</span>
+          <strong id="scoreValue">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Words placed</span>
+          <strong id="placedCount">2</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Connection</span>
+          <strong id="connectionState">Not linked yet</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Draft Cost</span>
+          <strong id="draftCost">10 + 0</strong>
+          <p class="stat-note">This is the estimated cost of the word in the box. When you place it, those points are added to your total score.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="game-layout">
+      <div class="board-panel">
+        <div class="board-toolbar">
+          <div class="toolbar-copy">
+            <h2>15 × 15 board</h2>
+            <p>Click a square, choose a direction, then type a word that crosses exactly one existing word.</p>
+          </div>
+          <div class="direction-toggle" role="group" aria-label="Placement direction">
+            <button id="acrossButton" class="button button-tertiary active" type="button">Across</button>
+            <button id="downButton" class="button button-tertiary" type="button">Down</button>
+          </div>
+        </div>
+
+        <div id="board" class="board" aria-label="Word Links board" role="grid"></div>
+      </div>
+
+      <aside class="side-panel">
+        <section id="howToPanel" class="panel-card">
+          <div class="panel-title-row">
+            <h3>How to play</h3>
+            <button id="howToToggle" class="button button-secondary" type="button" aria-expanded="true">Minimize</button>
+          </div>
+          <div id="howToBody" class="how-to-body">
+            <ol class="how-to-list">
+              <li>Choose a difficulty level. Easy gives the most hints, and Extreme gives almost none.</li>
+              <li>Click a square on the grid, then choose <strong>Across</strong> or <strong>Down</strong>.</li>
+              <li>Type a word that crosses exactly one existing word and matches the shared letter.</li>
+              <li>Press <strong>Place word</strong>. Each move costs 10 points plus 1 point per letter.</li>
+              <li>Connect the two starter words using the lowest total score you can.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <h3>Make a move</h3>
+          <label class="field-label" for="wordInput">Word</label>
+          <input id="wordInput" class="text-input" type="text" maxlength="15" autocomplete="off" spellcheck="false" placeholder="Type a word" />
+          <div class="move-row">
+            <button id="placeButton" class="button button-primary" type="button">Place word</button>
+          </div>
+          <p id="statusMessage" class="status-message">Pick a square and start linking the board.</p>
+        </section>
+
+        <section class="panel-card">
+          <h3>Placed words</h3>
+          <div id="placedWords" class="placed-words"></div>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-title-row">
+            <h3>Daily Difficulty</h3>
+            <span id="difficultyLabel" class="difficulty-label">Medium</span>
+          </div>
+          <p class="hint-copy" id="difficultyHelp">Medium gives a balanced set of hints so the puzzle stays approachable without feeling fully solved.</p>
+          <div id="wordBank" class="word-bank" aria-live="polite"></div>
+        </section>
+
+        <section id="archivePanel" class="panel-card archive-panel">
+          <div class="panel-title-row">
+            <h3>Archive</h3>
+            <button id="todayButton" class="button button-secondary" type="button">Today Puzzle</button>
+          </div>
+          <p class="hint-copy">Open any earlier daily puzzle to look back or try it again from scratch.</p>
+          <div id="archiveList" class="archive-list" aria-live="polite"></div>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <div id="winOverlay" class="win-overlay hidden" aria-live="assertive" aria-hidden="true">
+    <div class="win-card">
+      <p class="eyebrow">Connection complete</p>
+      <h2>You linked the two starter words.</h2>
+      <p id="winCopy">Come back tomorrow for a new daily puzzle, or use the archive to revisit past boards.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
